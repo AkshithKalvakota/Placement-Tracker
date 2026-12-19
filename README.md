@@ -8,9 +8,9 @@ So this is a small MERN app that keeps all of it in one place: which companies I
 
 ## Demo
 
-Adding a company, giving it a round, then moving that round to another day:
+Adding a company, giving it a round, then changing that round's type and date:
 
-![Six steps: list, add a company, add a round, see it first in upcoming rounds, reschedule, list sorted again](docs/demo.gif)
+![Six steps: list, add a company, add a round, see it first in upcoming rounds, edit the round, list sorted again](docs/demo.gif)
 
 ## Features
 
@@ -19,7 +19,7 @@ Adding a company, giving it a round, then moving that round to another day:
 - See a quick count, like "4 companies: 2 Applied, 2 Rejected"
 - Add rounds to a company (Test, GD, Technical, HR) with a date, and a time if it's been announced
 - Mark a round as Upcoming, Cleared or Rejected
-- Reschedule a round when the company moves it
+- Edit a round's type, date or time when the company changes it
 - **Upcoming rounds:** what's next across every company, soonest first
 - **Add to calendar:** opens Google Calendar with the round filled in, so the calendar can do the reminding
 - Clear messages when something is missing or wrong, checked in the form and again on the server
@@ -73,7 +73,7 @@ client/
 | DELETE | `/api/companies/:id` | Delete a company | 204 | 400, 404 |
 | GET | `/api/companies/rounds/upcoming` | Future rounds, soonest first | 200 | |
 | POST | `/api/companies/:id/rounds` | Add a round | 201 | 400, 404 |
-| PATCH | `/api/companies/:id/rounds/:roundId` | Reschedule a round or change its result | 200 | 400, 404 |
+| PATCH | `/api/companies/:id/rounds/:roundId` | Change a round's type, date, time or result | 200 | 400, 404 |
 | DELETE | `/api/companies/:id/rounds/:roundId` | Remove a round | 204 | 400, 404 |
 
 Every error has the same shape: `{ "error": "Company name is required" }`
@@ -117,7 +117,7 @@ cd server
 npm test
 ```
 
-There are nine API tests: creating, validation, bad and unknown ids, editing, deleting, rescheduling, and the order of upcoming rounds. They run in their own database, `placement-tracker-test`, and refuse to touch any other, so real data is safe.
+There are nine API tests: creating, validation, bad and unknown ids, editing and deleting a company, editing a round, and the order of upcoming rounds. They run in their own database, `placement-tracker-test`, and refuse to touch any other, so real data is safe.
 
 To run ESLint, use the main folder:
 
@@ -133,7 +133,7 @@ I used the Code0 VS Code extension for three parts of this project. It asks befo
 | Task | What Code0 did | What went wrong | How it ended |
 |---|---|---|---|
 | **1. API error handling** | Wrote `errorHandler.js` and connected it to the server | Broken JSON still gave a 500, and one 404 check could never run | A second prompt fixed both |
-| **2. API tests** | Moved the app into `app.js` and wrote the test file | The tests crashed on an import that doesn't exist, and one test was checking an empty list | A second prompt fixed them, and its 8 tests pass. The ninth, for rescheduling, was added later without Code0 |
+| **2. API tests** | Moved the app into `app.js` and wrote the test file | The tests crashed on an import that doesn't exist, and one test was checking an empty list | A second prompt fixed them, and its 8 tests pass. The ninth, for editing a round, was added later without Code0 |
 | **3. Status count line** | Wrote the first `StatusSummary.jsx` | With only one company, the whole page went blank | The free daily limit had run out, so it was rewritten without Code0 |
 
 **The main lesson:** Code0 is quick with a first version, but it will say something works when it doesn't. Running the code and trying small cases, like a single company or an empty list, showed what its summary didn't.
@@ -143,8 +143,7 @@ The full story of each task, including what I checked myself, is in [CODE0_LOG.m
 ## Known limitations
 
 - There's no login. Anyone who can open the app can change the data, so it's meant for one person on their own computer.
-- A round can be moved to another date, but its type can't be changed. Remove it and add it again.
-- Add to calendar makes a copy. If you reschedule the round later, change the calendar event too. Events last one hour, or all day if the round has no time.
+- Add to calendar makes a copy. If you change the round later, change the calendar event too. Events last one hour, or all day if the round has no time.
 - It doesn't warn you when two rounds are on the same day. That would be a good next step.
 - The tests cover the API, not the React screens.
 - The whole list loads at once, which is fine for a placement season but not for thousands of companies.

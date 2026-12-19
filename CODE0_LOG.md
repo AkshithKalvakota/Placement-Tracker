@@ -29,7 +29,7 @@ Notes on the three things I used the Code0 VS Code extension for, on 19 December
 
 **How it ended:** a second prompt fixed these, and all 8 tests passed. To be sure the upcoming rounds test was real, the sorting was reversed in a copy of the project, and the test failed as it should.
 
-**What I checked myself:** I ran `npm test` and all 9 passed. Eight are Code0's, and the ninth, for rescheduling a round, was added later without Code0.
+**What I checked myself:** I ran `npm test` and all 9 passed. Eight are Code0's, and the ninth, for editing a round, was added later without Code0.
 
 ## 3. Status count line
 
