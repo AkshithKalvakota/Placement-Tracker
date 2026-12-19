@@ -24,10 +24,8 @@ export async function listCompanies(req, res) {
   res.json(companies);
 }
 
-export async function getCompany(req, res) {
-  const company = await Company.findById(req.params.id);
-  if (!company) return res.status(404).json({ error: 'Company not found' });
-  res.json(company);
+export function getCompany(req, res) {
+  res.json(req.company);
 }
 
 export async function createCompany(req, res) {
@@ -36,16 +34,12 @@ export async function createCompany(req, res) {
 }
 
 export async function updateCompany(req, res) {
-  const company = await Company.findById(req.params.id);
-  if (!company) return res.status(404).json({ error: 'Company not found' });
-
-  company.set(pickEditable(req.body));
-  await company.save();
-  res.json(company);
+  req.company.set(pickEditable(req.body));
+  await req.company.save();
+  res.json(req.company);
 }
 
 export async function deleteCompany(req, res) {
-  const company = await Company.findByIdAndDelete(req.params.id);
-  if (!company) return res.status(404).json({ error: 'Company not found' });
+  await req.company.deleteOne();
   res.status(204).end();
 }

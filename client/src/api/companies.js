@@ -32,7 +32,7 @@ export const updateCompany = (id, company) => send('PUT', `/${id}`, company);
 export const deleteCompany = (id) => request(`/${id}`, { method: 'DELETE' });
 
 export const addRound = (id, round) => send('POST', `/${id}/rounds`, round);
-export const updateRoundResult = (id, roundId, result) =>
-  send('PATCH', `/${id}/rounds/${roundId}`, { result });
+export const updateRound = (id, roundId, changes) =>
+  send('PATCH', `/${id}/rounds/${roundId}`, changes);
 export const deleteRound = (id, roundId) =>
   request(`/${id}/rounds/${roundId}`, { method: 'DELETE' });

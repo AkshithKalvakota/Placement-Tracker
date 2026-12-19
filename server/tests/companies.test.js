@@ -139,4 +139,32 @@ describe('Company API', () => {
     assert.strictEqual(data[0].name, 'Technical');
     assert.strictEqual(data[1].name, 'HR');
   });
+
+  it('should reschedule a round, reject a bad time, and sort the same day by time', async () => {
+    const send = (method, path, body) =>
+      fetch(`${baseUrl}/api/companies${path}`, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+    const day = (offset) => new Date(Date.now() + offset * 86400000).toISOString().slice(0, 10);
+
+    const company = await (await send('POST', '', { name: 'Company Gamma', role: 'Analyst' })).json();
+    const path = `/${company._id}/rounds`;
+    await send('POST', path, { name: 'HR', date: day(20), time: '15:00' });
+    const added = await (await send('POST', path, { name: 'GD', date: day(25), time: '11:00' })).json();
+    const gd = added.rounds.find((round) => round.name === 'GD');
+
+    const bad = await send('PATCH', `${path}/${gd._id}`, { time: '25:00' });
+    assert.strictEqual(bad.status, 400);
+
+    // Move the GD to the same day as HR, but earlier.
+    const moved = await send('PATCH', `${path}/${gd._id}`, { date: day(20), time: '09:30' });
+    assert.strictEqual(moved.status, 200);
+
+    const upcoming = await (await fetch(`${baseUrl}/api/companies/rounds/upcoming`)).json();
+    const gamma = upcoming.filter((round) => round.company === 'Company Gamma');
+    assert.deepStrictEqual(gamma.map((round) => [round.name, round.time]), [['GD', '09:30'], ['HR', '15:00']]);
+    assert.strictEqual(gamma[0].date.slice(0, 10), day(20));
+  });
 });

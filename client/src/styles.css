@@ -64,18 +64,19 @@ input, select, textarea { width: 100%; background: var(--surface); border: 1px s
 
 .rounds { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
 .rounds ul { list-style: none; padding: 0; margin: 6px 0; }
-.rounds li { display: grid; grid-template-columns: 90px 1fr 130px auto; align-items: center; gap: 10px; padding: 4px 0; }
+.rounds li { padding: 4px 0; }
+.round-row { display: grid; grid-template-columns: 80px 1fr 125px auto auto; align-items: center; gap: 8px; }
+.round-edit { display: grid; grid-template-columns: 80px 1fr 1fr auto auto; align-items: center; gap: 8px; }
 .round-name { font-weight: 600; }
-.round-form { display: grid; grid-template-columns: 130px 170px auto; gap: 8px; justify-content: start; margin-top: 10px; }
+.round-form { display: grid; grid-template-columns: 125px 160px 130px auto; gap: 8px; justify-content: start; margin-top: 10px; }
 
 .upcoming { position: sticky; top: 20px; }
 .upcoming ol { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 12px; }
 .upcoming li { display: grid; border-left: 3px solid var(--accent); padding-left: 10px; overflow-wrap: anywhere; }
-.upcoming time { color: var(--muted); font-size: 0.88rem; }
+.upcoming a { color: var(--accent); font-size: 0.88rem; justify-self: start; }
 
 @media (max-width: 760px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .upcoming { position: static; grid-row: 1; }
-  .rounds li { grid-template-columns: 1fr 1fr; }
-  .round-form { grid-template-columns: 1fr 1fr; }
+  .round-row, .round-edit, .round-form { grid-template-columns: 1fr 1fr; }
 }

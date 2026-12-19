@@ -1,36 +1,26 @@
 import Company from '../models/Company.js';
 
-export async function addRound(req, res) {
-  const company = await Company.findById(req.params.id);
-  if (!company) return res.status(404).json({ error: 'Company not found' });
+const CHANGEABLE_FIELDS = ['date', 'time', 'result'];
 
-  const { name, date, result } = req.body ?? {};
-  company.rounds.push({ name, date, result });
-  await company.save();
-  res.status(201).json(company);
+export async function addRound(req, res) {
+  const { name, date, time, result } = req.body ?? {};
+  req.company.rounds.push({ name, date, time, result });
+  await req.company.save();
+  res.status(201).json(req.company);
 }
 
-export async function updateRoundResult(req, res) {
-  const company = await Company.findById(req.params.id);
-  if (!company) return res.status(404).json({ error: 'Company not found' });
-
-  const round = company.rounds.id(req.params.roundId);
-  if (!round) return res.status(404).json({ error: 'Round not found' });
-
-  round.result = req.body?.result;
-  await company.save();
-  res.json(company);
+// Reschedule a round or change its result. Only the fields that were sent are changed.
+export async function updateRound(req, res) {
+  for (const field of CHANGEABLE_FIELDS) {
+    if (req.body?.[field] !== undefined) req.round[field] = req.body[field];
+  }
+  await req.company.save();
+  res.json(req.company);
 }
 
 export async function deleteRound(req, res) {
-  const company = await Company.findById(req.params.id);
-  if (!company) return res.status(404).json({ error: 'Company not found' });
-
-  const round = company.rounds.id(req.params.roundId);
-  if (!round) return res.status(404).json({ error: 'Round not found' });
-
-  round.deleteOne();
-  await company.save();
+  req.round.deleteOne();
+  await req.company.save();
   res.status(204).end();
 }
 
@@ -50,9 +40,10 @@ export async function listUpcomingRounds(req, res) {
         role: company.role,
         name: round.name,
         date: round.date,
+        time: round.time,
       }))
   );
 
-  upcoming.sort((a, b) => a.date - b.date);
+  upcoming.sort((a, b) => a.date - b.date || a.time.localeCompare(b.time));
   res.json(upcoming);
 }

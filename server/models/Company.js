@@ -7,6 +7,11 @@ const roundSchema = new mongoose.Schema({
     enum: ['Test', 'GD', 'Technical', 'HR'],
   },
   date: { type: Date, required: [true, 'Round date is required'] },
+  time: {
+    type: String,
+    default: '', // optional: companies often announce the time later
+    match: [/^([01]\d|2[0-3]):[0-5]\d$/, 'Round time must look like 14:30'],
+  },
   result: {
     type: String,
     enum: ['Upcoming', 'Cleared', 'Rejected'],

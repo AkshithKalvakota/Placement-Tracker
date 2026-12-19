@@ -1,7 +1,7 @@
 import RoundList from './RoundList.jsx';
 import { formatDate } from '../formatDate.js';
 
-export default function CompanyCard({ company, onEdit, onDelete, onAddRound, onResultChange, onDeleteRound }) {
+export default function CompanyCard({ company, onEdit, onDelete, onAddRound, onUpdateRound, onDeleteRound }) {
   const details = [
     company.packageLpa != null && `${company.packageLpa} LPA`,
     company.location,
@@ -23,7 +23,7 @@ export default function CompanyCard({ company, onEdit, onDelete, onAddRound, onR
       <RoundList
         rounds={company.rounds}
         onAdd={onAddRound}
-        onResultChange={onResultChange}
+        onUpdate={onUpdateRound}
         onDelete={onDeleteRound}
       />
 

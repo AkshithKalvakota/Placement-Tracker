@@ -3,6 +3,8 @@
  * All error responses are JSON in the shape { "error": "message" }.
  */
 
+// Express only treats this as an error handler if it has all four arguments.
+// eslint-disable-next-line no-unused-vars
 export function errorHandler(err, req, res, next) {
   // Malformed JSON in the request body (from express.json())
   if (err.type === 'entity.parse.failed') {

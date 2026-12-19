@@ -125,8 +125,8 @@ export default function App() {
               onEdit={() => openForm(company)}
               onDelete={() => handleDelete(company)}
               onAddRound={(round) => runAction(() => api.addRound(company._id, round))}
-              onResultChange={(roundId, result) =>
-                runAction(() => api.updateRoundResult(company._id, roundId, result))}
+              onUpdateRound={(roundId, changes) =>
+                runAction(() => api.updateRound(company._id, roundId, changes))}
               onDeleteRound={(roundId) => runAction(() => api.deleteRound(company._id, roundId))}
             />
           ))}

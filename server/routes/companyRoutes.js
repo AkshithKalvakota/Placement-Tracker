@@ -8,10 +8,11 @@ import {
 } from '../controllers/companyController.js';
 import {
   addRound,
-  updateRoundResult,
+  updateRound,
   deleteRound,
   listUpcomingRounds,
 } from '../controllers/roundController.js';
+import { loadCompany, loadRound } from '../middleware/loadCompany.js';
 
 const router = Router();
 
@@ -19,12 +20,12 @@ router.get('/', listCompanies);
 router.post('/', createCompany);
 router.get('/rounds/upcoming', listUpcomingRounds);
 
-router.get('/:id', getCompany);
-router.put('/:id', updateCompany);
-router.delete('/:id', deleteCompany);
+router.get('/:id', loadCompany, getCompany);
+router.put('/:id', loadCompany, updateCompany);
+router.delete('/:id', loadCompany, deleteCompany);
 
-router.post('/:id/rounds', addRound);
-router.patch('/:id/rounds/:roundId', updateRoundResult);
-router.delete('/:id/rounds/:roundId', deleteRound);
+router.post('/:id/rounds', loadCompany, addRound);
+router.patch('/:id/rounds/:roundId', loadCompany, loadRound, updateRound);
+router.delete('/:id/rounds/:roundId', loadCompany, loadRound, deleteRound);
 
 export default router;

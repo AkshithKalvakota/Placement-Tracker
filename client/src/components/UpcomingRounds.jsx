@@ -1,4 +1,5 @@
-import { formatDate } from '../formatDate.js';
+import { calendarLink } from '../calendarLink.js';
+import { formatDateTime } from '../formatDate.js';
 
 export default function UpcomingRounds({ rounds }) {
   return (
@@ -8,9 +9,10 @@ export default function UpcomingRounds({ rounds }) {
       <ol>
         {rounds.map((round) => (
           <li key={round.roundId}>
-            <time dateTime={round.date}>{formatDate(round.date)}</time>
+            <span className="muted">{formatDateTime(round)}</span>
             <strong>{round.company}</strong>
             <span>{round.name}</span>
+            <a href={calendarLink(round)} target="_blank" rel="noreferrer">Add to calendar</a>
           </li>
         ))}
       </ol>
