@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import { ROUND_RESULTS } from '../constants.js';
+import { ROUND_NAMES, ROUND_RESULTS } from '../constants.js';
 import { formatDateTime } from '../formatDate.js';
 
 export default function RoundRow({ round, onUpdate, onDelete }) {
   const [editing, setEditing] = useState(false);
+  const [name, setName] = useState('');
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
 
   function startEditing() {
+    setName(round.name);
     setDate(round.date.slice(0, 10));
     setTime(round.time);
     setEditing(true);
@@ -15,7 +17,7 @@ export default function RoundRow({ round, onUpdate, onDelete }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    const saved = await onUpdate({ date, time });
+    const saved = await onUpdate({ name, date, time });
     if (saved) setEditing(false);
   }
 
@@ -23,7 +25,9 @@ export default function RoundRow({ round, onUpdate, onDelete }) {
     return (
       <li>
         <form className="round-edit" onSubmit={handleSubmit}>
-          <span className="round-name">{round.name}</span>
+          <select aria-label="New round type" value={name} onChange={(event) => setName(event.target.value)}>
+            {ROUND_NAMES.map((option) => <option key={option}>{option}</option>)}
+          </select>
           <input aria-label="New date" type="date" required value={date} onChange={(event) => setDate(event.target.value)} />
           <input aria-label="New time" type="time" value={time} onChange={(event) => setTime(event.target.value)} />
           <button type="submit" className="link">Save</button>
@@ -44,7 +48,7 @@ export default function RoundRow({ round, onUpdate, onDelete }) {
       >
         {ROUND_RESULTS.map((result) => <option key={result}>{result}</option>)}
       </select>
-      <button type="button" className="link" onClick={startEditing}>Reschedule</button>
+      <button type="button" className="link" onClick={startEditing}>Edit</button>
       <button type="button" className="link danger" onClick={onDelete}>Remove</button>
     </li>
   );

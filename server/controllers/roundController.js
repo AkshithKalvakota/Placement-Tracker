@@ -1,6 +1,6 @@
 import Company from '../models/Company.js';
 
-const CHANGEABLE_FIELDS = ['date', 'time', 'result'];
+const CHANGEABLE_FIELDS = ['name', 'date', 'time', 'result'];
 
 export async function addRound(req, res) {
   const { name, date, time, result } = req.body ?? {};
@@ -9,7 +9,7 @@ export async function addRound(req, res) {
   res.status(201).json(req.company);
 }
 
-// Reschedule a round or change its result. Only the fields that were sent are changed.
+// Change a round's type, date, time or result. Only the fields that were sent are changed.
 export async function updateRound(req, res) {
   for (const field of CHANGEABLE_FIELDS) {
     if (req.body?.[field] !== undefined) req.round[field] = req.body[field];
