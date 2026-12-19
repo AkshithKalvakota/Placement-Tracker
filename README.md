@@ -142,10 +142,8 @@ The full story of each task, including what I checked myself, is in [CODE0_LOG.m
 
 ## Known limitations
 
-- There's no login. Anyone who can open the app can change the data, so it's meant for one person on their own computer.
-- Add to calendar makes a copy. If you change the round later, change the calendar event too. Events last one hour, or all day if the round has no time.
+- There's no login, so it's meant for one person on their own computer.
 - It doesn't warn you when two rounds are on the same day. That would be a good next step.
+- Add to calendar makes a copy. If you change the round later, change the calendar event too.
 - The tests cover the API, not the React screens.
-- The whole list loads at once, which is fine for a placement season but not for thousands of companies.
 - "Today" is worked out in UTC, so yesterday's round can stay under Upcoming until 5:30 am India time.
-- `config/db.js` uses public DNS servers (1.1.1.1 and 8.8.8.8), because my computer couldn't find the Atlas address without them.
